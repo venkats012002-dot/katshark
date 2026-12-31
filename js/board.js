@@ -1,4 +1,4 @@
-// VISION.EXE: two vision boards, Katttt's and Shark's. You edit your own; the other one shows your partner's board
+// VISION.EXE: two vision boards, Katttt's and Peppa's. You edit your own; the other one shows your partner's board
 // live (view only) while you're connected. Everything is drawn on one canvas, so Save PNG is exactly what you see.
 
 import { C, PALETTE, FONTS, rr, box, windowChrome, wrap, fitText, svgImage, svgURL, heartPath, rng, download, shrinkImage, fontReady } from './draw.js';
@@ -7,7 +7,7 @@ import { store } from './store.js';
 import { net, other } from './net.js';
 
 export const BW = 1600, BH = 1000;
-const NAME = { cat: 'Katttt', shark: 'Shark' };
+const NAME = { cat: 'Katttt', shark: 'Peppa' };
 const uid = () => Math.random().toString(36).slice(2, 10);
 const stickerById = new Map(STICKERS.map((s) => [s.id, s]));
 const findSticker = (...keys) => STICKERS.find((s) => keys.some((k) => s.id.includes(k)));
@@ -97,7 +97,7 @@ function makeSpecial(kind) {
   return null;
 }
 const WORDS = ['2027', 'our year', 'dream big', 'same city soon', 'next visit', 'love you more', 'goals', 'glow up', 'healthy era',
-  'create more', 'soft life', 'level up', 'travel', 'save money (lol)', 'Katttt & Shark', 'India ↔ Bremen', 'learn german', 'adventure', 'be brave', 'more dates'];
+  'create more', 'soft life', 'level up', 'travel', 'save money (lol)', 'Katttt & Peppa', 'India ↔ Bremen', 'learn german', 'adventure', 'be brave', 'more dates'];
 
 // ── state helpers ──
 const mine = () => boards[role];
@@ -338,7 +338,7 @@ function drawFlight(ctx, el, x, y, w, h, now) {
 }
 
 function drawClocks(ctx, el, x, y, w, h) {
-  [['cat', 'Katttt · India', C.pinkL], ['shark', 'Shark · Bremen', '#e3edfd']].forEach(([who, label, col], i) => {
+  [['cat', 'Katttt · India', C.pinkL], ['shark', 'Peppa · Bremen', '#e3edfd']].forEach(([who, label, col], i) => {
     const cx = x + w * (i ? 0.75 : 0.25), cy = y + h * 0.42, r = h * 0.33;
     ctx.save(); ctx.shadowColor = C.shadow; ctx.shadowOffsetX = ctx.shadowOffsetY = 5;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.restore();

@@ -1,6 +1,6 @@
 // BOOTH.EXE: a two-laptop photo booth. Each laptop frames its own face (auto-framing with MediaPipe when it loads),
 // sends that picture live to the other, and on SNAP both run the same countdown, each shoots its own half at full
-// size and sends it over, and both draw the identical photo: the meme on the side, Katttt left, Shark right.
+// size and sends it over, and both draw the identical photo: the meme on the side, Katttt left, Peppa right.
 
 import { C, FONTS, rr, box, windowChrome, fitText, wrap, svgImage, svgURL, heartPath, gridPaper, rng, download, shrinkImage, fontReady } from './draw.js';
 import { character as drawChar } from './stickers.js';
@@ -9,7 +9,7 @@ import { net, other } from './net.js';
 import { store } from './store.js';
 import { sfx } from './sound.js';
 
-const NAME = { cat: 'Katttt', shark: 'Shark' };
+const NAME = { cat: 'Katttt', shark: 'Peppa' };
 const HW = 900, HH = 1200;            // one half of the photo, in final pixels (3:4)
 const MW = 720;                        // the meme panel's width
 const CW = MW + HW * 2, CH = HH;       // the content: meme + two halves
@@ -332,7 +332,7 @@ function drawMemePanel(ctx, x, y, w, h, st, { compact = false } = {}) {
   if (b.complete && b.naturalWidth) ctx.drawImage(b, cx, gy, fs, fs);
   if (!compact) {
     ctx.font = `500 32px ${FONTS.pixel}`; ctx.fillStyle = C.rose; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText('KATTTT', cx - fs / 2, gy + fs + 8); ctx.fillText('SHARK', cx + fs / 2, gy + fs + 8);
+    ctx.fillText('KATTTT', cx - fs / 2, gy + fs + 8); ctx.fillText('PEPPA', cx + fs / 2, gy + fs + 8);
     ctx.font = `500 24px ${FONTS.pixel}`; ctx.fillStyle = '#c98aa4'; ctx.textBaseline = 'bottom';
     ctx.fillText(`${mi + 1} / ${MEMES.length}`, cx, win.y + win.h - 20);
   }
@@ -451,7 +451,7 @@ function composeSingle(f, memeI, st, seed) {
   const W = CW + P * 2 + 10, H = P + BAR + CH + FOOT + 10;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
   gridPaper(ctx, W, H, { step: 70 });
-  const body = windowChrome(ctx, P, P - 20, CW + 10, BAR + CH + 10, { title: 'katttt ♥ shark.jpg', bar: C.lime, barH: BAR, shadow: 10, lw: 5 });
+  const body = windowChrome(ctx, P, P - 20, CW + 10, BAR + CH + 10, { title: 'katttt ♥ peppa.jpg', bar: C.lime, barH: BAR, shadow: 10, lw: 5 });
   ctx.save(); ctx.beginPath(); ctx.rect(body.x + 5, body.y + 2.5, CW, CH); ctx.clip(); ctx.translate(body.x + 5, body.y + 2.5);
   drawContent(ctx, { cat: f.cat[0] || null, shark: f.shark[0] || null }, { ...st, meme: memeI }, { seed });
   ctx.restore();
@@ -485,7 +485,7 @@ function footer(ctx, W, y, h) {
   const a = svgImage(character('cat', 'love')).img, b = svgImage(character('shark', 'love')).img;
   const s = h * 0.95;
   ctx.font = `500 ${Math.round(h * 0.38)}px ${FONTS.pixel}`; ctx.fillStyle = C.rose; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const text = `KATTTT ♥ SHARK · ${today()}`;
+  const text = `KATTTT ♥ PEPPA · ${today()}`;
   const tw = ctx.measureText(text).width;
   ctx.fillText(text, W / 2, y + h * 0.42);
   ctx.font = `500 ${Math.round(h * 0.2)}px ${FONTS.pixel}`; ctx.fillStyle = '#c98aa4';
@@ -510,7 +510,7 @@ export function showPhoto(data, id) {
     const img = body.querySelector('img'); img.src = data; img.style.width = Math.round(im.naturalWidth * k) + 'px';
     const [closeB, saveB] = body.querySelectorAll('button');
     closeB.onclick = () => pw.closeWin();
-    saveB.onclick = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); download(c, `katttt-shark-${id}.png`); };
+    saveB.onclick = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); download(c, `katttt-peppa-${id}.png`); };
   };
 }
 

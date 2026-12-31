@@ -1,4 +1,4 @@
-// Katttt ♥ Shark OS: the desktop. Who's on this laptop, the menu bar (both clocks, the line to the other laptop),
+// Katttt ♥ Peppa OS: the desktop. Who's on this laptop, the menu bar (both clocks, the line to the other laptop),
 // icons, windows, and the little things: hugs, kisses, love mail, the two new-year midnights.
 
 import { C, svgURL, fontReady } from './draw.js';
@@ -10,7 +10,7 @@ import { initBoards, openBoard, addPhotoFile, addPastedText, boardKey, boardOpen
 import { openBooth, boothOpen, boothPaste, setWindowMaker, showPhoto } from './booth.js';
 
 const Q = new URLSearchParams(location.search);
-const NAME = { cat: 'Katttt', shark: 'Shark' };
+const NAME = { cat: 'Katttt', shark: 'Peppa' };
 const CITY = { cat: 'India', shark: 'Bremen' };
 const TZ = { cat: 'Asia/Kolkata', shark: 'Europe/Berlin' };
 let role = Q.get('as') || localStorage.getItem('katshark-role');
@@ -91,7 +91,7 @@ function pickRole() {
 function menubar() {
   const bar = document.createElement('div'); bar.id = 'menubar';
   bar.innerHTML = `
-    <div class="brand"><img src="${svgURL(character('cat', 'love'))}" alt=""><span>Katttt ♥ Shark</span><img src="${svgURL(character('shark', 'love'))}" alt=""></div>
+    <div class="brand"><img src="${svgURL(character('cat', 'love'))}" alt=""><span>Katttt ♥ Peppa</span><img src="${svgURL(character('shark', 'love'))}" alt=""></div>
     <div id="clocks"></div>
     <div id="status"><i></i><span>connecting</span></div>
     <button id="mute" title="Sound">${sfx.muted ? '🔇' : '🔈'}</button>
@@ -272,7 +272,7 @@ function watchMidnights() {
     for (const r of ['cat', 'shark']) {
       if (Date.now() >= m[r] && Date.now() - m[r] < 3600e3 && !fired.has(r)) {
         fired.add(r); sessionStorage.setItem('katshark-fired', JSON.stringify([...fired]));
-        celebrate(r === 'cat' ? `Happy ${m.year}, Katttt! India made it` : `Happy ${m.year}, Shark! Bremen made it too ♥ happy anniversary`);
+        celebrate(r === 'cat' ? `Happy ${m.year}, Katttt! India made it` : `Happy ${m.year}, Peppa! Bremen made it too ♥ happy anniversary`);
       }
     }
   };
